@@ -1,0 +1,122 @@
+.why__layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+/* List */
+.why__list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.why__item {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.why__item-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--teal);
+  padding-top: 3px;
+  flex-shrink: 0;
+  width: 20px;
+}
+
+.why__item-content h4 {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-1);
+  margin-bottom: 0.35rem;
+}
+
+.why__item-content p {
+  font-size: 0.875rem;
+}
+
+/* Visual */
+.why__visual {
+  position: relative;
+  border-radius: var(--radius-xl);
+  background: var(--navy-3);
+  border: 1px solid var(--border);
+  padding: 2.5rem;
+  overflow: hidden;
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.why__visual-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 194, 168, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 194, 168, 0.03) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+.why__shield {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -60%);
+  width: 160px;
+  height: 160px;
+  background: var(--teal-glow);
+  border: 1px solid var(--teal-line);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--teal);
+}
+
+.why__shield svg {
+  width: 72px;
+  height: 72px;
+}
+
+/* Stats */
+.why__stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  position: relative;
+}
+
+.why__stat {
+  background: rgba(10, 14, 26, 0.7);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+}
+
+.why__stat-num {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--teal);
+  letter-spacing: -0.03em;
+}
+
+.why__stat-label {
+  font-size: 0.75rem;
+  color: var(--text-3);
+  margin-top: 2px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .why__layout {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .why__visual {
+    min-height: 300px;
+  }
+}

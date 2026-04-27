@@ -1,0 +1,52 @@
+.contact__layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.contact__reassurance {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+.contact__point {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.contact__point-icon {
+  color: var(--teal);
+  flex-shrink: 0;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+}
+
+.contact__point p {
+  font-size: 0.875rem;
+}
+
+.contact__email-line {
+  margin-top: 2rem;
+  font-size: 0.875rem;
+}
+
+.contact__email-link {
+  color: var(--teal);
+  transition: opacity 0.2s;
+}
+
+.contact__email-link:hover {
+  opacity: 0.8;
+}
+
+@media (max-width: 900px) {
+  .contact__layout {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
