@@ -11,7 +11,7 @@ const AUDIENCES = [
       </svg>
     ),
     title: 'Small Businesses',
-    body: "You handle customer data every day. One breach can cost you your reputation — and your business. We help you stay protected.",
+    body: "You handle customer data every day. One breach can cost you your reputation and your business. We help you stay protected.",
   },
   {
     icon: (
@@ -53,7 +53,7 @@ const AUDIENCES = [
       </svg>
     ),
     title: 'Any Organisation With Data',
-    body: "If you store customer information, process payments, or run any digital system — you need to know your risk level. We can tell you.",
+    body: "If you store customer information, process payments, or run any digital system you need to know your risk level. We can tell you.",
   },
 ];
 
