@@ -3,6 +3,7 @@ import '../Styles/HeaderStyles.css';
 
 const NAV_LINKS = [
   { label: 'Services', href: '#services' },
+  { label: 'Who We Help', href: '#who-we-help' },
   { label: 'Why Apex', href: '#why-apex' },
   { label: 'Careers', href: '#careers' },
   { label: 'Contact', href: '#contact' },

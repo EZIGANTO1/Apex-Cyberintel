@@ -5,14 +5,14 @@ import { FormField, FormInput, FormSuccess } from '../Form/Form';
 import '../Form/Form.css';
 import '../Styles/Contact.css';
 
-// Set to your Formspree endpoint, e.g. 'https://formspree.io/f/YOUR_ID'
-const WAITLIST_ENDPOINT = undefined;
+
+const WAITLIST_ENDPOINT = undefined; // Set to your Formspree URL before launch
 
 const REASSURANCE = [
-  'No credit card required',
-  'Results delivered within 3 business days',
-  'Your data is handled in line with UK GDPR',
-  'No sales calls unless you request one',
+  'Completely free — no credit card required',
+  'Report delivered within 24 hours',
+  'Your data is handled confidentially',
+  'No sales pressure — just honest advice',
 ];
 
 const CheckIcon = () => (
@@ -30,16 +30,16 @@ const ArrowIcon = () => (
 export default function Contact() {
   const ref = useRevealAll();
   const { status, errors, submit } = useForm({
-    storageKey: 'apex_waitlist_last',
-    formType: 'waitlist',
+    storageKey: 'apex_contact_last',
+    formType: 'contact',
     endpoint: WAITLIST_ENDPOINT,
   });
 
   const [fields, setFields] = useState({
-    first_name: '',
-    last_name: '',
+    name: '',
     email: '',
-    company: '',
+    business: '',
+    message: '',
   });
   const [honeypot, setHoneypot] = useState('');
 
@@ -52,52 +52,55 @@ export default function Contact() {
   };
 
   return (
-    <section className="section section--alt" id="contact" aria-labelledby="contact-heading" ref={ref}>
+    <section className="section" id="contact" aria-labelledby="contact-heading" ref={ref}>
       <div className="container">
         <div className="contact__layout">
-          {/* Left — copy + reassurance */}
+
+          {/* Left — copy */}
           <div className="reveal">
             <span className="label">Get started</span>
             <h2 className="section__title" id="contact-heading">
-              Start with a Security Health Check
+              Request your free Cyber Risk Assessment
             </h2>
             <p className="section__desc">
-              No commitment. No jargon. Just a clear picture of where your business stands and
-              what to do about it.
+              Fill in the form and we'll get back to you within 24 hours.
+              We'll review your business, identify your key risks, and send
+              you a clear report — at no cost.
             </p>
 
-            <ul className="contact__reassurance" role="list">
+            <ul className="contact__reassurance">
               {REASSURANCE.map((point) => (
-                <li key={point} className="contact__point" role="listitem">
-                  <span className="contact__point-icon">
-                    <CheckIcon />
-                  </span>
+                <li key={point} className="contact__point">
+                  <span className="contact__point-icon"><CheckIcon /></span>
                   <p>{point}</p>
                 </li>
               ))}
             </ul>
 
-            <p className="contact__email-line">
-              Or reach us directly at{' '}
-              <a href="mailto:hello@apexcyberintel.com" className="contact__email-link">
-                hello@apexcyberintel.com
+            <div className="contact__direct">
+              <p>Prefer to reach us directly?</p>
+              <a href="mailto:apexcyberintelfirm@gmail.com" className="contact__email-link">
+                apexcyberintelfirm@gmail.com
               </a>
-            </p>
+              <a href="tel:+2348086348297" className="contact__phone-link">
+                +234 808 634 8297
+              </a>
+            </div>
           </div>
 
           {/* Right — form */}
           <div className="reveal reveal-delay-1">
             {status === 'success' ? (
               <FormSuccess
-                title="You're on the list"
-                message="We'll be in touch within 3 business days with your personalised Security Health Check report. Watch your inbox."
+                title="Request received!"
+                message="Thank you. We'll review your details and send your free Cyber Risk Assessment report within 24 hours. Check your inbox."
               />
             ) : (
               <form
                 className="form"
                 onSubmit={handleSubmit}
                 noValidate
-                aria-label="Waitlist and contact form"
+                aria-label="Cyber Risk Assessment request form"
               >
                 {/* Honeypot */}
                 <input
@@ -111,37 +114,24 @@ export default function Contact() {
                   onChange={(e) => setHoneypot(e.target.value)}
                 />
 
-                <div className="form__row">
-                  <FormField label="First name" id="wl-first" error={errors.first_name}>
-                    <FormInput
-                      id="wl-first"
-                      name="first_name"
-                      placeholder="Jane"
-                      required
-                      autoComplete="given-name"
-                      value={fields.first_name}
-                      onChange={handleChange}
-                    />
-                  </FormField>
-                  <FormField label="Last name" id="wl-last" error={errors.last_name}>
-                    <FormInput
-                      id="wl-last"
-                      name="last_name"
-                      placeholder="Smith"
-                      required
-                      autoComplete="family-name"
-                      value={fields.last_name}
-                      onChange={handleChange}
-                    />
-                  </FormField>
-                </div>
-
-                <FormField label="Work email" id="wl-email" error={errors.email}>
+                <FormField label="Your name" id="c-name" error={errors.name}>
                   <FormInput
-                    id="wl-email"
+                    id="c-name"
+                    name="name"
+                    placeholder="Jane Okafor"
+                    required
+                    autoComplete="name"
+                    value={fields.name}
+                    onChange={handleChange}
+                  />
+                </FormField>
+
+                <FormField label="Email address" id="c-email" error={errors.email}>
+                  <FormInput
+                    id="c-email"
                     name="email"
                     type="email"
-                    placeholder="you@company.com"
+                    placeholder="jane@yourbusiness.com"
                     required
                     autoComplete="email"
                     value={fields.email}
@@ -150,13 +140,25 @@ export default function Contact() {
                   />
                 </FormField>
 
-                <FormField label="Company" id="wl-company" optional>
+                <FormField label="Business name" id="c-business" optional>
                   <FormInput
-                    id="wl-company"
-                    name="company"
-                    placeholder="Acme Ltd"
+                    id="c-business"
+                    name="business"
+                    placeholder="Your company or organisation"
                     autoComplete="organization"
-                    value={fields.company}
+                    value={fields.business}
+                    onChange={handleChange}
+                  />
+                </FormField>
+
+                <FormField label="What would you like help with?" id="c-message" optional>
+                  <textarea
+                    id="c-message"
+                    name="message"
+                    className="form__input form__textarea"
+                    placeholder="Tell us a bit about your business or your security concerns..."
+                    rows={4}
+                    value={fields.message}
                     onChange={handleChange}
                   />
                 </FormField>
@@ -170,13 +172,14 @@ export default function Contact() {
                   className="btn-primary form__submit"
                   disabled={status === 'submitting'}
                 >
-                  {status === 'submitting' ? 'Sending…' : 'Request my Health Check'}
+                  {status === 'submitting' ? 'Sending…' : 'Request Free Assessment'}
                   {status !== 'submitting' && <ArrowIcon />}
                 </button>
 
                 <p className="form__note">
                   By submitting this form you agree to our{' '}
-                  <a href="/privacy">Privacy Policy</a>. We will never sell your data.
+                  <a href="/privacy">Privacy Policy</a>.
+                  We will never share your information.
                 </p>
               </form>
             )}

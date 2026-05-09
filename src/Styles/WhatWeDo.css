@@ -1,0 +1,58 @@
+.wwd__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5px;
+  background: var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.wwd__card {
+  background: var(--navy-2);
+  padding: 2.5rem 2rem;
+  position: relative;
+  transition: background 0.25s;
+}
+
+.wwd__card:hover {
+  background: var(--navy-3);
+}
+
+.wwd__step {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--teal);
+  letter-spacing: 0.1em;
+  margin-bottom: 1.5rem;
+}
+
+.wwd__icon {
+  width: 52px;
+  height: 52px;
+  background: var(--teal-glow);
+  border: 1px solid var(--teal-line);
+  border-radius: var(--radius-md);
+  display: grid;
+  place-items: center;
+  color: var(--teal);
+  margin-bottom: 1.5rem;
+}
+
+.wwd__title {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--text-1);
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.01em;
+}
+
+.wwd__body {
+  font-size: 0.9rem;
+  line-height: 1.75;
+}
+
+@media (max-width: 768px) {
+  .wwd__grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,14 +1,16 @@
+/* ── Trust Bar ───────────────────────────────────────────── */
 .trust {
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
-  padding: 2.5rem 0;
+  padding: 1.75rem 0;
+  background: var(--navy-2);
 }
 
 .trust__inner {
   display: flex;
-  flex-wrap: wrap;
-  gap: 2.5rem 4rem;
   align-items: center;
+  gap: 2rem 3rem;
+  flex-wrap: wrap;
 }
 
 .trust__label {
@@ -18,40 +20,75 @@
   text-transform: uppercase;
   color: var(--text-3);
   white-space: nowrap;
+  flex-shrink: 0;
+
+  /* Vertical divider after the label */
+  padding-right: 2rem;
+  border-right: 1px solid var(--border-2);
 }
 
 .trust__items {
-  display: flex;
+  display: flex;           /* ← KEY: horizontal row */
   flex-wrap: wrap;
-  gap: 2rem 3rem;
+  align-items: center;
+  gap: 0.75rem 2.5rem;
   flex: 1;
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
 .trust__item {
-  display: flex;
+  display: flex;           /* ← KEY: dot + text side by side */
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
-.trust__item-icon {
-  color: var(--teal);
+.trust__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--teal);
   flex-shrink: 0;
-  display: flex;
-  align-items: center;
+  display: block;          /* ← KEY: must be block or inline-block */
 }
 
 .trust__item-text {
-  font-size: 0.875rem;
+  font-size: 0.85rem;
   color: var(--text-2);
+  white-space: nowrap;
 }
 
-@media (max-width: 600px) {
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 860px) {
   .trust__inner {
     flex-direction: column;
-    gap: 1.5rem;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .trust__label {
+    border-right: none;
+    padding-right: 0;
+    border-bottom: 1px solid var(--border-2);
+    padding-bottom: 0.75rem;
+    width: 100%;
   }
 
   .trust__items {
-    gap: 1.5rem;
+    gap: 0.75rem 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .trust__items {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+
+  .trust__item-text {
+    white-space: normal;
+    font-size: 0.825rem;
   }
 }

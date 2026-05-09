@@ -1,25 +1,31 @@
 import '../src/index.css';
 
-import Navbar   from './components/Header';
-import Hero     from './components/Hero';
-import TrustBar from './components/TrustBar';
-import Services from './components/Services';
-import WhyApex  from './components/WhyApex';
-import Careers  from './components/Careers';
-import Contact  from './components/Contact';
-import Footer   from './components/Footer';
+import Header     from './components/Header';
+import Hero       from './components/Hero';
+import TrustBar   from './components/TrustBar';
+import WhatWeDo   from './components/WhatWeDo';
+import Services   from './components/Services';
+import WhyApex    from './components/WhyApex';
+import WhoWeHelp  from './components/WhoWeHelp';
+import BottomCTA  from './components/BottomCTA';
+import Contact    from './components/Contact';
+import Careers    from './components/Careers';
+import Footer     from './components/Footer';
 
 export default function App() {
   return (
     <>
-      <Navbar />
+      <Header />
       <main>
         <Hero />
         <TrustBar />
+        <WhatWeDo />
         <Services />
         <WhyApex />
-        <Careers />
+        <WhoWeHelp />
+        <BottomCTA />
         <Contact />
+        <Careers />
       </main>
       <Footer />
     </>
