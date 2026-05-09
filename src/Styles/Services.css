@@ -1,77 +1,136 @@
+/* ── Services Grid ───────────────────────────────────────── */
 .services__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 1.5px;
   background: var(--border);
   border-radius: var(--radius-lg);
   overflow: hidden;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  align-items: stretch;
 }
 
+/* ── Each Card ───────────────────────────────────────────── */
 .service-card {
-  background: var(--navy-2);
-  padding: 2.5rem;
-  transition: background 0.25s;
+  background: var(--navy);
+  padding: 2.5rem 2rem;
   position: relative;
   overflow: hidden;
-  list-style: none;
+  transition: background 0.25s;
+  display: flex;
+  flex-direction: column;
 }
 
+/* Teal line that slides in on hover */
 .service-card::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--teal-line), transparent);
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(0,194,168,0.3), transparent);
   transform: scaleX(0);
   transition: transform 0.4s;
 }
 
-.service-card:hover {
+.service-card:hover { background: var(--navy-3); }
+.service-card:hover::before { transform: scaleX(1); }
+
+.service-card:not(.service-card--primary) .service-card__icon {
+  margin-top: 1.5rem;
+}
+
+
+/* ── Primary card (Cyber Risk Assessment) ────────────────── */
+.service-card--primary {
   background: var(--navy-3);
+  border-top: 2px solid var(--teal);  /* always-visible teal top border */
+}
+.service-card--primary::before { display: none; }
+
+/* "Most Popular — Start Here" badge */
+.service-card__badge {
+  display: inline-block;
+  background: var(--teal);
+  color: var(--navy);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.75rem;
+  border-radius: 100px;
+  margin-bottom: 1.5rem;
+  width: fit-content;
 }
 
-.service-card:hover::before {
-  transform: scaleX(1);
-}
-
+/* ── Icon box ────────────────────────────────────────────── */
 .service-card__icon {
-  width: 48px;
-  height: 48px;
+  width: 52px;
+  height: 52px;
   background: var(--teal-glow);
   border: 1px solid var(--teal-line);
   border-radius: var(--radius-md);
   display: grid;
   place-items: center;
-  margin-bottom: 1.75rem;
   color: var(--teal);
+  margin-bottom: 1.25rem;
 }
 
+/* ── Category label (e.g. "Primary Service") ─────────────── */
+.service-card__category {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+/* ── Card title ──────────────────────────────────────────── */
 .service-card__title {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--text-1);
   margin-bottom: 0.75rem;
 }
 
+/* ── Main description (1–2 lines) ────────────────────────── */
 .service-card__desc {
   font-size: 0.9rem;
+  color: var(--text-2);
+  line-height: 1.75;
+  margin-bottom: 0.6rem;
 }
 
+/* ── Supporting detail line ──────────────────────────────── */
+.service-card__detail {
+  font-size: 0.82rem;
+  color: var(--text-3);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  flex: 1; /* pushes the link to the bottom of the card */
+}
+
+/* ── "Request yours free →" link ─────────────────────────── */
 .service-card__link {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-top: 1.5rem;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   color: var(--teal);
   font-weight: 500;
   transition: gap 0.2s;
+  margin-top: auto;
+  text-decoration: none;
 }
 
-.service-card:hover .service-card__link {
-  gap: 10px;
-}
+.service-card:hover .service-card__link { gap: 10px; }
 
-@media (max-width: 600px) {
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 860px) {
+  /* Stack cards vertically on tablet/mobile */
   .services__grid {
     grid-template-columns: 1fr;
   }
