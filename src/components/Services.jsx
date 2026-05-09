@@ -11,7 +11,7 @@ const SERVICES = [
   {
     tag: 'Primary Service',
     title: 'Cyber Risk Assessment',
-    description: 'We check your systems for weaknesses and tell you exactly what needs to be fixed — in plain language, with clear priorities.',
+    description: 'We check your systems for weaknesses and tell you exactly what needs to be fixed in plain language, with clear priorities.',
     detail: 'This is our core offering and the best place to start. Free for new clients.',
     linkLabel: 'Request yours free',
     highlight: true,
@@ -27,7 +27,7 @@ const SERVICES = [
   {
     tag: 'Intelligence',
     title: 'Threat Intelligence Reports',
-    description: 'We track and analyse cyber threats targeting your industry and region — so you can stay ahead of attackers.',
+    description: 'We track and analyse cyber threats targeting your industry and region, so you can stay ahead of attackers.',
     detail: 'Delivered as clear, regular reports you can actually read and act on.',
     linkLabel: 'Learn more',
     highlight: false,
@@ -42,7 +42,7 @@ const SERVICES = [
   {
     tag: 'Investigations',
     title: 'OSINT Investigations',
-    description: 'We find out what sensitive information about your business is publicly visible online — and help you reduce your exposure.',
+    description: 'We find out what sensitive information about your business is publicly visible online and help you reduce your exposure.',
     detail: 'Using open-source intelligence techniques used by professional investigators.',
     linkLabel: 'Find out more',
     highlight: false,
@@ -70,7 +70,7 @@ export default function Services() {
           </h2>
           <p className="section__desc">
             Three focused services that tackle your most critical security needs.
-            No complicated packages — just clear, practical help.
+            No complicated packages, just clear, practical help.
           </p>
         </header>
 
